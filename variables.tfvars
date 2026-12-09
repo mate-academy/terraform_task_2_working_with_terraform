@@ -1,0 +1,5 @@
+resource_group_name  = "tftestrg"
+location             = "East US"
+storage_account_name = "tfstorageacc628ebe"
+container_name       = "vhds"
+blob_name            = "example-blob-name"
