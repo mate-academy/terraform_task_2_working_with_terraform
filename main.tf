@@ -1,11 +1,4 @@
-terraform {
-  required_providers {
-    azurerm = {
-      source  = "hashicorp/azurerm"
-      version = "5.16.0"
-    }
-  }
-}
+
 
 
 resource "azurerm_resource_group" "example" {
@@ -27,9 +20,19 @@ resource "azurerm_storage_container" "example" {
   container_access_type = "private"
 }
 
+# Archive multiple files and exclude file.
+
+data "archive_file" "init" {
+  type        = "zip"
+  source_dir  = path.module
+  output_path = "${path.module}/terraform-code.zip"
+  excludes    = [".terraform", ".git", "tfplan", "terraform.tfstate", "terraform.tfstate.backup", "terraform-code.zip"]
+}
+
+
 resource "azurerm_storage_blob" "example" {
   name                 = var.blob_name
   storage_container_id = azurerm_storage_container.example.id
   type                 = "Block"
-  source               = "terraform-code.zip"
+  source               = data.archive_file.init.output_path
 }
