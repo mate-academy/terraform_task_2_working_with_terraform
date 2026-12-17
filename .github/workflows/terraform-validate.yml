@@ -21,7 +21,7 @@ jobs:
       uses: hashicorp/setup-terraform@v3
       with:
         terraform_version: 1.8.4
-    
+
     - name: Check variables.tf
       run: |
         if [ ! -f variables.tf ]; then
@@ -48,13 +48,16 @@ jobs:
     
     - name: Terraform Fmt
       run: terraform fmt -check
-    
+
     - name: Terraform Init
       run: terraform init
 
     - name: Terraform Validate
       run: terraform validate
-    
+
+    - name: Terraform Plan
+      run: terraform plan -input=false -out=tfplan
+
     - name: Check tfplan
       run: |
         if [ ! -f tfplan ]; then
