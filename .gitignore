@@ -1,0 +1,32 @@
+# Terraform working directory
+.terraform/
+**/.terraform/*
+
+
+
+
+# Terraform variables (may contain secrets)
+*.tfvars
+*.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Generated ZIP archive
+terraform-code.zip
+
+# OS files
+.DS_Store
+
+
+.terraform/
+**/.terraform/*
+
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+
+.DS_Store
