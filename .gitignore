@@ -1,0 +1,24 @@
+# IDE files
+.idea/
+
+# Terraform providers
+.terraform/
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Terraform plan
+tfplan
+
+# Variable values that may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log
+
+# macOS files
+.DS_Store
